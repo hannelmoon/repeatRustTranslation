@@ -1,0 +1,83 @@
+- Done: set up the first working HIR generation command
+    - find the local cargo-key wrapper
+    - check which compiler arguments are needed
+- Done: inspect the HIR json format
+    - find the top-level crate and item nodes
+    - find where types and expressions are stored
+- Done: decide which part of the HIR is useful
+    - ignore compiler spans and ids where possible
+    - keep names, types, paths, and control-flow information
+- Done: write a small json loader
+    - load one input file
+    - report the output file name
+- Done: collect the functions in the crate
+    - remember their names
+    - keep enough information for calls
+- Done: render primitive and reference types
+    - support integers and booleans
+    - support shared and mutable references
+- Done: render paths and local variable names
+    - handle resolved paths
+    - handle canonical function names
+- Done: render the basic expressions
+    - literals
+    - paths
+    - unary and binary operators
+- Done: handle Rust patterns
+    - start with simple variable bindings
+    - decide what to do with wildcards and tuples
+- Done: translate ordinary let declarations
+    - preserve mutable bindings
+    - preserve the declared type when it matters
+- Done: translate ordinary assignments
+- Done: translate assignment operators
+    - turn += and similar operators into normal assignments
+- Done: translate function calls
+    - add the result argument
+    - pass mutable reference arguments as ref arguments
+- Done: implement accumulator functions
+    - create result names
+    - collect captured mutable variables
+- Done: implement nested mutable references
+    - test &mut T and test &mut&mut T
+- Done: implement if and else translation
+- Done: implement loops
+- Done: implement break expressions
+- Done: implement return expressions
+- Done: implement short-circuit boolean expressions
+- Done: implement blocks that produce values
+    - create a block helper
+    - turn the final expression into a break value
+
+- Todo: implement the complete Rust preprocessing stage
+    - convert match expressions into if expressions
+    - give every if expression an else block
+    - normalize every break to break label expression
+    - add fresh labels and unit values where they are missing
+    - convert continue into labelled breaks
+    - convert block result expressions into breaks
+- Todo: decide and implement the replacement for let-patterns
+    - support simple bindings first
+    - preserve the condition of an if let expression
+    - handle tuple and wildcard patterns later
+- Todo: separate preprocessing concerns from HIR translation
+- Todo: make the tr1 and tr2 recursion uniform everywhere
+- Todo: combine the workflow into one pipeline command
+- Todo: add preprocessing validation before HIR generation
+    - check that no unsupported match remains
+    - check that all if expressions have an else branch
+    - check that loop and break labels agree
+- Todo: support Result and `?` desugaring
+- Todo: support closures as generated closure functions
+- Todo: support canonical paths for all functions
+- Todo: support more Rust data types
+- Todo: support more expression forms
+- Todo: translate simple references and loops.
+
+- Q: How to translate the let construct that emerges from preprocessing a match construct (translation_test_clean line 246, 275, etc.)
+- Q: Which is correct in reference_playground:
+   correct - z_result(z) = z_result(z) + 1 (mine)
+    z_result = accfn|z| z_result(z) + 1 (Lukas)
+    because of *z = e; -> z(v1,...,vn) = e rule
+- Q: From dice game example, how to handle structs? What about self as argument?
+

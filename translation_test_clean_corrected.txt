@@ -1,0 +1,344 @@
+extern crate std;
+
+fn increment(\result: AccFn(i32) -> i32, value: i32, amount: i32) {
+    \break = NO_BREAK;
+    value = value + amount;
+    \result = accfn|value| value;
+    \break = BREAK_RETURN;
+    if true return;
+}
+
+fn increment_nested(value: i32, amount: i32) {
+    \break = NO_BREAK;
+    value = value + amount;
+}
+
+fn reference_playground(\result: i32) {
+    \break = NO_BREAK;
+    z: AccFn() -> i32 = accfn|| 2;
+    call increment (ref \resz_result, ref z, 3);
+    z_result = accfn|z| \resz_result(z);
+    z_result = accfn|z| z_result(z) + 1;
+    z_value = z_result(z);
+    \w2 = 4; // implicit variable in Rust code
+    // &mut&mut covered by Listing 4.3
+    \w1 = accfn|\w2| \w2;
+    w = accfn|\w1| \w1;
+    increment_nested(w(\w1)(ref \w2), 2);
+    z_value + 6
+}
+
+fn control_flow(\result: i32, seed: i32) {
+    \break = NO_BREAK;
+    total = 0;
+    index = 0;
+    call \loop1(ref index, ref seed, ref total, ref \res1, ref \break);
+    if \break != NO_BREAK return;
+    loop_total = \res1;
+    extra = 0;
+    call \loop2(ref extra, ref total, ref \break);
+    if \break != NO_BREAK return;
+    IntoIterator::into_iter(ref __iterator1, [1, 2, 3]);
+    call \loop3(ref __iterator1, ref total, ref \break);
+    if \break != NO_BREAK return;
+    call \block6(ref total, ref \res9, ref \break);
+    if \break != NO_BREAK & \break != 'l8 return;
+    \break = NO_BREAK;
+    matched = \res9;
+    call \block7(ref matched, ref \res15, ref \break);
+    if \break != NO_BREAK & \break != 'result return;
+    \break = NO_BREAK;
+    nested = \res15;
+    loop_total + total + nested
+}
+
+fn main() {
+    reference_playground(ref seed);
+    control_flow(ref _total, seed);
+}
+
+fn \if1(index, seed, total, \ifcond1, \break) {
+    \ifcond1 = index >= seed;
+    if false == \ifcond1 return;
+    \res2 = total;
+    \break = 'outer;
+    if true return;
+}
+
+fn \else1(index, seed, total, \ifcond1, \break) {
+    if true == \ifcond1 return;
+}
+
+fn \if2(index, \ifcond2, \res5, \break) {
+    \ifcond2 = index % 2 == 0;
+    if false == \ifcond2 return;
+    \res4 = 2;
+    \break = 'l2;
+    if true return;
+}
+
+fn \else2(index, \ifcond2, \res5, \break) {
+    if true == \ifcond2 return;
+    \res4 = 1;
+    \break = 'l2;
+    if true return;
+}
+
+fn \block3(index, \res4, \break) {
+    call \if2(ref index, ref \ifcond2, ref \res5, ref \break);
+    call \else2(ref index, ref \ifcond2, ref \res5, ref \break);
+    if \break != NO_BREAK return;
+    \res4 = \res5;
+}
+
+fn \block2(index, \res3, \break) {
+    call \block3(ref index, ref \res4, ref \break);
+    if \break != NO_BREAK & \break != 'l2 return;
+    \break = NO_BREAK;
+    \res3 = \res4;
+    \break = 'l3;
+    if true return;
+}
+
+fn \if3(index, \ifcond3, \break) {
+    \ifcond3 = index == 1;
+    if false == \ifcond3 return;
+    index = index + 1;
+    \res2 = ();
+    \break = 'l1;
+    if true return;
+}
+
+fn \else3(index, \ifcond3, \break) {
+    if true == \ifcond3 return;
+}
+
+fn \if4(total, \ifcond4, \res6, \break) {
+    \ifcond4 = total > 12;
+    if false == \ifcond4 return;
+    \res2 = total;
+    \break = 'outer;
+    if true return;
+}
+
+fn \else4(total, \ifcond4, \res6, \break) {
+    if true == \ifcond4 return;
+}
+
+fn \block1(index, seed, total, \res2, \break) {
+    call \if1(ref index, ref seed, ref total, ref \ifcond1, ref \break);
+    call \else1(ref index, ref seed, ref total, ref \ifcond1, ref \break);
+    if \break != NO_BREAK return;
+    call \block2(ref index, ref \res3, ref \break);
+    if \break != NO_BREAK & \break != 'l3 return;
+    \break = NO_BREAK;
+    adjustment = \res3;
+    call \if3(ref index, ref \ifcond3, ref \break);
+    call \else3(ref index, ref \ifcond3, ref \break);
+    if \break != NO_BREAK return;
+    total = total + adjustment;
+    index = index + 1;
+    call \if4(ref total, ref \ifcond4, ref \res6, ref \break);
+    call \else4(ref total, ref \ifcond4, ref \res6, ref \break);
+    if \break != NO_BREAK return;
+    \res2 = \res6;
+}
+
+fn \loop1(index, seed, total, \res1, \break) {
+    call \block1(ref index, ref seed, ref total, ref \res2, ref \break);
+    if \break != NO_BREAK & \break != 'l1 return;
+    \break = NO_BREAK;
+    \res1 = \res2;
+    repeat
+}
+
+fn \if6(extra, \ifcond6, \break) {
+    \ifcond6 = extra == 2;
+    if false == \ifcond6 return;
+    \bres1 = ();
+    \break = 'l5;
+    if true return;
+}
+
+fn \else6(extra, \ifcond6, \break) {
+    if true == \ifcond6 return;
+}
+
+fn \if5(extra, total, \ifcond5, \res7, \break) {
+    \ifcond5 = extra < 3;
+    if false == \ifcond5 return;
+    extra = extra + 1;
+    call \if6(ref extra, ref \ifcond6, ref \break);
+    call \else6(ref extra, ref \ifcond6, ref \break);
+    if \break != NO_BREAK return;
+    total = total + extra;
+}
+
+fn \else5(extra, total, \ifcond5, \res7, \break) {
+    if true == \ifcond5 return;
+    \bres1 = ();
+    \break = 'l4;
+    if true return;
+}
+
+fn \block4(extra, total, \bres1, \break) {
+    call \if5(ref extra, ref total, ref \ifcond5, ref \res7, ref \break);
+    call \else5(ref extra, ref total, ref \ifcond5, ref \res7, ref \break);
+    if \break != NO_BREAK return;
+    \bres1 = \res7;
+}
+
+fn \loop2(extra, total, \break) {
+    call \block4(ref extra, ref total, ref \bres1, ref \break);
+    if \break != NO_BREAK & \break != 'l5 return;
+    \break = NO_BREAK;
+    repeat
+}
+
+fn \if8(value, \ifcond8, \break) {
+    \ifcond8 = value == 2;
+    if false == \ifcond8 return;
+    \bres2 = ();
+    \break = 'l7;
+    if true return;
+}
+
+fn \else8(value, \ifcond8, \break) {
+    if true == \ifcond8 return;
+}
+
+fn \if7(__iterator1, total, \ifcond7, \res8, \break) {
+    \ifcond7 = let _ = __iterator1.next();
+    if false == \ifcond7 return;
+    call \if8(ref value, ref \ifcond8, ref \break);
+    call \else8(ref value, ref \ifcond8, ref \break);
+    if \break != NO_BREAK return;
+    total = total + value;
+}
+
+fn \else7(__iterator1, total, \ifcond7, \res8, \break) {
+    if true == \ifcond7 return;
+    \bres2 = ();
+    \break = 'l6;
+    if true return;
+}
+
+fn \block5(__iterator1, total, \bres2, \break) {
+    call \if7(ref __iterator1, ref total, ref \ifcond7, ref \res8, ref \break);
+    call \else7(ref __iterator1, ref total, ref \ifcond7, ref \res8, ref \break);
+    if \break != NO_BREAK return;
+    \bres2 = \res8;
+}
+
+fn \loop3(__iterator1, total, \break) {
+    call \block5(ref __iterator1, ref total, ref \bres2, ref \break);
+    if \break != NO_BREAK & \break != 'l7 return;
+    \break = NO_BREAK;
+    repeat
+}
+
+fn \if12(__match_value1, \ifcond12, \res13, \break) {
+    \ifcond12 = let value = __match_value1;
+    if false == \ifcond12 return;
+    \res9 = value + 1;
+    \break = 'l8;
+    if true return;
+}
+
+fn \else12(__match_value1, \ifcond12, \res13, \break) {
+    if true == \ifcond12 return;
+    \res13 = $crate::panicking::panic("internal error: entered unreachable code");
+}
+
+fn \if11(__match_value1, \ifcond11, \res12, \break) {
+    \ifcond11 = value < 0;
+    if false == \ifcond11 return;
+    \res9 = -value;
+    \break = 'l8;
+    if true return;
+}
+
+fn \else11(__match_value1, \ifcond11, \res12, \break) {
+    if true == \ifcond11 return;
+    call \if12(ref __match_value1, ref \ifcond12, ref \res13, ref \break);
+    call \else12(ref __match_value1, ref \ifcond12, ref \res13, ref \break);
+    if \break != NO_BREAK return;
+    \res12 = \res13;
+}
+
+fn \if13(__match_value1, \ifcond13, \res14, \break) {
+    \ifcond13 = let value = __match_value1;
+    if false == \ifcond13 return;
+    \res9 = value + 1;
+    \break = 'l8;
+    if true return;
+}
+
+fn \else13(__match_value1, \ifcond13, \res14, \break) {
+    if true == \ifcond13 return;
+    \res14 = $crate::panicking::panic("internal error: entered unreachable code");
+}
+
+fn \if10(__match_value1, \ifcond10, \res11, \break) {
+    \ifcond10 = let value = __match_value1;
+    if false == \ifcond10 return;
+    call \if11(ref __match_value1, ref \ifcond11, ref \res12, ref \break);
+    call \else11(ref __match_value1, ref \ifcond11, ref \res12, ref \break);
+    if \break != NO_BREAK return;
+    \res11 = \res12;
+}
+
+fn \else10(__match_value1, \ifcond10, \res11, \break) {
+    if true == \ifcond10 return;
+    call \if13(ref __match_value1, ref \ifcond13, ref \res14, ref \break);
+    call \else13(ref __match_value1, ref \ifcond13, ref \res14, ref \break);
+    if \break != NO_BREAK return;
+    \res11 = \res14;
+}
+
+fn \if9(__match_value1, \ifcond9, \res10, \break) {
+    \ifcond9 = let 0 = __match_value1;
+    if false == \ifcond9 return;
+    \res9 = 10;
+    \break = 'l8;
+    if true return;
+}
+
+fn \else9(__match_value1, \ifcond9, \res10, \break) {
+    if true == \ifcond9 return;
+    call \if10(ref __match_value1, ref \ifcond10, ref \res11, ref \break);
+    call \else10(ref __match_value1, ref \ifcond10, ref \res11, ref \break);
+    if \break != NO_BREAK return;
+    \res10 = \res11;
+}
+
+fn \block6(total, \res9, \break) {
+    __match_value1 = total;
+    call \if9(ref __match_value1, ref \ifcond9, ref \res10, ref \break);
+    call \else9(ref __match_value1, ref \ifcond9, ref \res10, ref \break);
+    if \break != NO_BREAK return;
+    \res9 = \res10;
+}
+
+fn \if14(doubled, \ifcond14, \res16, \break) {
+    \ifcond14 = doubled > 20;
+    if false == \ifcond14 return;
+    \res15 = doubled;
+    \break = 'result;
+    if true return;
+}
+
+fn \else14(doubled, \ifcond14, \res16, \break) {
+    if true == \ifcond14 return;
+    \res15 = doubled + 1;
+    \break = 'result;
+    if true return;
+}
+
+fn \block7(matched, \res15, \break) {
+    doubled = matched * 2;
+    call \if14(ref doubled, ref \ifcond14, ref \res16, ref \break);
+    call \else14(ref doubled, ref \ifcond14, ref \res16, ref \break);
+    if \break != NO_BREAK return;
+    \res15 = \res16;
+}
