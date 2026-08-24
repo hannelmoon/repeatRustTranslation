@@ -48,8 +48,7 @@
 - Done: implement blocks that produce values
     - create a block helper
     - turn the final expression into a break value
-
-- Todo: implement the complete Rust preprocessing stage
+- Done: implement the complete Rust preprocessing stage
     - convert match expressions into if expressions
     - give every if expression an else block
     - normalize every break to break label expression
@@ -72,12 +71,6 @@
 - Todo: support canonical paths for all functions
 - Todo: support more Rust data types
 - Todo: support more expression forms
-- Todo: translate simple references and loops.
 
-- Q: How to translate the let construct that emerges from preprocessing a match construct (translation_test_clean line 246, 275, etc.)
-- Q: Which is correct in reference_playground:
-   correct - z_result(z) = z_result(z) + 1 (mine)
-    z_result = accfn|z| z_result(z) + 1 (Lukas)
-    because of *z = e; -> z(v1,...,vn) = e rule
+- Q: How to translate the let construct that emerges from preprocessing a match contstruct (translation_test_clean line 246, 275, etc.)
 - Q: From dice game example, how to handle structs? What about self as argument?
-
