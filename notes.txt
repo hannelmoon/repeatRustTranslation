@@ -72,5 +72,11 @@
 - Todo: support more Rust data types
 - Todo: support more expression forms
 
+Example
+- simple two functions calling - foo(bar())
+- small references - have one example for each examples from the phd thesis listing 4.3 ..
+- test cases after examples
+
 - Q: How to translate the let construct that emerges from preprocessing a match contstruct (translation_test_clean line 246, 275, etc.)
+A : Struct aren't either control flow nor references, just output as the clean rust
 - Q: From dice game example, how to handle structs? What about self as argument?

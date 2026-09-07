@@ -65,7 +65,11 @@ class HIRUtils:
         found = re.findall(r"\\[A-Za-z_][A-Za-z_0-9]*", "\n".join(lines))
         values = list(names)
         for value in found:
-            if value not in self.context.helper_names and value not in values:
+            if (
+                value not in self.context.helper_names
+                and value not in self.context.temporary_results
+                and value not in values
+            ):
                 values.append(value)
         return values
 

@@ -19,6 +19,7 @@ class TranslationContext:
     type_map: dict[tuple[int, int], dict[str, Any]] = field(default_factory=dict)
     functions: dict[str, dict[str, Any]] = field(default_factory=dict)
     counters: dict[str, int] = field(default_factory=dict)
+    temporary_results: set[str] = field(default_factory=set)
     control_stack: list[dict[str, Any]] = field(default_factory=list)
     helper_names: set[str] = field(default_factory=set)
     level: int = 0

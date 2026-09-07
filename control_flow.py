@@ -343,24 +343,55 @@ class ControlFlowTranslator:
         callee_kind = callee.get("kind", callee)
         function_name = self.path(callee_kind["path"]) if tag(callee_kind) == "Path" else self.expr(callee)
         function = self.functions.get(function_name, {"returns_value": True, "return_type": "_"})
-        arguments = call.get("args", [])
-        input_types = function.get("input_types", [])
-        call_args = [f"ref {result_name}"] + [self.call_arg(argument, input_types[index] if index < len(input_types) else None) for index, argument in enumerate(arguments)]
-        call_line = f"call {function_name}({', '.join(call_args)})"
+        call_lines, _ = self.lower_call(call, result_name=result_name)
         if function.get("returns_mut_ref"):
+            arguments = call.get("args", [])
             captures = sorted(self.referenced_names(arguments) & self.mutable_bindings)
             self.accumulators[lhs_name] = (function["return_type"], set(captures))
             capture_text = ", ".join(captures)
-            return Translation.statement(f"{call_line}\n{lhs_name} = accfn|{capture_text}| {result_name}({capture_text})")
-        return Translation.statement(f"{call_line}\n{lhs_name} = {result_name}")
+            call_lines.append(f"{lhs_name} = accfn|{capture_text}| {result_name}({capture_text})")
+        else:
+            call_lines.append(f"{lhs_name} = {result_name}")
+        return Translation.statement(*call_lines)
 
-    def render_call(self, kind: dict[str, Any]) -> str:
+    def lower_call(
+        self,
+        kind: dict[str, Any],
+        result_name: str | None = None,
+        force_result: bool = False,
+    ) -> tuple[list[str], str | None]:
+        """Lower a call and evaluate call expressions used as its arguments first."""
         callee = kind.get("callee", {})
         callee_kind = callee.get("kind", callee)
         function_name = self.path(callee_kind["path"]) if tag(callee_kind) == "Path" else self.expr(callee)
         function = self.functions.get(function_name, {})
         input_types = function.get("input_types", [])
-        args = [self.call_arg(argument, input_types[index] if index < len(input_types) else None) for index, argument in enumerate(kind.get("args", []))]
-        if function.get("returns_value"):
-            args.insert(0, f"ref {self.fresh('res')}")
-        return f"call {function_name}({', '.join(args)})"
+        statements: list[str] = []
+        arguments: list[str] = []
+
+        for index, argument in enumerate(kind.get("args", [])):
+            argument_kind = argument.get("kind", argument)
+            expected_type = input_types[index] if index < len(input_types) else None
+            if tag(argument_kind) == "Call":
+                nested_result = self.fresh("res")
+                nested_statements, _ = self.lower_call(
+                    argument_kind,
+                    result_name=nested_result,
+                    force_result=True,
+                )
+                statements.extend(nested_statements)
+                arguments.append(nested_result)
+            else:
+                arguments.append(self.call_arg(argument, expected_type))
+
+        if result_name is None and (function.get("returns_value", False) or force_result):
+            result_name = self.fresh("res")
+        if result_name is not None:
+            self.context.temporary_results.add(result_name)
+        call_args = ([f"ref {result_name}"] if result_name is not None else []) + arguments
+        statements.append(f"call {function_name}({', '.join(call_args)})")
+        return statements, result_name
+
+    def render_call(self, kind: dict[str, Any]) -> str:
+        statements, _ = self.lower_call(kind)
+        return "\n".join(statements)

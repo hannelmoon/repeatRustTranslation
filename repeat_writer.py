@@ -119,6 +119,9 @@ class RustWriter:
     def reference_depth(self, value: dict[str, Any]) -> int:
         return self.hir.reference_depth(value)
 
+    def deref_depth(self, value: dict[str, Any]) -> int:
+        return self.references.deref_depth(value)
+
     def referenced_names(self, value: Any) -> set[str]:
         return self.hir.referenced_names(value)
 

@@ -4,16 +4,18 @@ fn loop_example() {
     call \block1(ref \bres1, ref \break, ref \n)
     if \break != NO_BREAK return
     \break = NO_BREAK
-    call \loop1(ref count, ref \break, ref \bres2, ref \ifcond1, ref \bres3, ref \n, ref \bres4, ref \ifcond2, ref \res1, ref \bres5)
+    call \loop1(ref count, ref \break, ref \bres2, ref \ifcond1, ref \bres3, ref \n, ref \bres4, ref \ifcond2, ref \res4, ref \bres5)
     if \break != NO_BREAK return
 }
 
 fn \block1(\bres1, \break, \n) {
-    call $crate::io::_print(format_arguments::new_const(["Let's count until infinity!\n"]))
+    call format_arguments::new_const(ref \res1, ["Let's count until infinity!\n"])
+    call $crate::io::_print(\res1)
 }
 
 fn \block3(\bres3, \break, \n) {
-    call $crate::io::_print(format_arguments::new_const(["three\n"]))
+    call format_arguments::new_const(ref \res2, ["three\n"])
+    call $crate::io::_print(\res2)
 }
 
 fn \if1(count, \ifcond1, \bres2, \break, \bres3, \n) {
@@ -32,14 +34,16 @@ fn \else1(count, \ifcond1, \bres2, \break, \bres3, \n) {
 }
 
 fn \block4(count, \bres4, \break, \n) {
-    call $crate::io::_print(format_arguments::new_v1(["", "\n"], [format_argument::new_display(count)]))
+    call format_arguments::new_v1(ref \res3, ["", "\n"], [format_argument::new_display(count)])
+    call $crate::io::_print(\res3)
 }
 
 fn \block5(\bres5, \break, \n) {
-    call $crate::io::_print(format_arguments::new_const(["OK, that's enough\n"]))
+    call format_arguments::new_const(ref \res5, ["OK, that's enough\n"])
+    call $crate::io::_print(\res5)
 }
 
-fn \if2(count, \ifcond2, \res1, \bres2, \break, \bres5, \n) {
+fn \if2(count, \ifcond2, \res4, \bres2, \break, \bres5, \n) {
     \ifcond2 = count == 5
     if false == \ifcond2 return
     call \block5(ref \bres5, ref \break, ref \n)
@@ -50,11 +54,11 @@ fn \if2(count, \ifcond2, \res1, \bres2, \break, \bres5, \n) {
     if true return
 }
 
-fn \else2(count, \ifcond2, \res1, \bres2, \break, \bres5, \n) {
+fn \else2(count, \ifcond2, \res4, \bres2, \break, \bres5, \n) {
     if true == \ifcond2 return
 }
 
-fn \block2(count, \bres2, \break, \ifcond1, \bres3, \n, \bres4, \ifcond2, \res1, \bres5) {
+fn \block2(count, \bres2, \break, \ifcond1, \bres3, \n, \bres4, \ifcond2, \res4, \bres5) {
     count = count + 1
     call \if1(ref count, ref \ifcond1, ref \bres2, ref \break, ref \bres3, ref \n)
     call \else1(ref count, ref \ifcond1, ref \bres2, ref \break, ref \bres3, ref \n)
@@ -62,14 +66,14 @@ fn \block2(count, \bres2, \break, \ifcond1, \bres3, \n, \bres4, \ifcond2, \res1,
     call \block4(ref count, ref \bres4, ref \break, ref \n)
     if \break != NO_BREAK return
     \break = NO_BREAK
-    call \if2(ref count, ref \ifcond2, ref \res1, ref \bres2, ref \break, ref \bres5, ref \n)
-    call \else2(ref count, ref \ifcond2, ref \res1, ref \bres2, ref \break, ref \bres5, ref \n)
+    call \if2(ref count, ref \ifcond2, ref \res4, ref \bres2, ref \break, ref \bres5, ref \n)
+    call \else2(ref count, ref \ifcond2, ref \res4, ref \bres2, ref \break, ref \bres5, ref \n)
     if \break != NO_BREAK return
-    \bres2 = \res1
+    \bres2 = \res4
 }
 
-fn \loop1(count, \break, \bres2, \ifcond1, \bres3, \n, \bres4, \ifcond2, \res1, \bres5) {
-    call \block2(ref count, ref \bres2, ref \break, ref \ifcond1, ref \bres3, ref \n, ref \bres4, ref \ifcond2, ref \res1, ref \bres5)
+fn \loop1(count, \break, \bres2, \ifcond1, \bres3, \n, \bres4, \ifcond2, \res4, \bres5) {
+    call \block2(ref count, ref \bres2, ref \break, ref \ifcond1, ref \bres3, ref \n, ref \bres4, ref \ifcond2, ref \res4, ref \bres5)
     if \break != NO_BREAK & \break != 'l2 return
     \break = NO_BREAK
     repeat

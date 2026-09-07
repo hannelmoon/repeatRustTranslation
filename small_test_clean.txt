@@ -1,24 +1,27 @@
 fn main() {
     \break = NO_BREAK
     n = 5
-    call \block1(ref n, ref \bres1, ref \break, ref \ifcond1, ref \res1, ref \bres2, ref \ifcond2, ref \res2, ref \bres3, ref \bres4)
+    call \block1(ref n, ref \bres1, ref \break, ref \ifcond1, ref \res1, ref \bres2, ref \ifcond2, ref \res3, ref \bres3, ref \bres4)
     if \break != NO_BREAK & \break != 'l1 return
     \break = NO_BREAK
 }
 
 fn \block2(n, \bres2, \break) {
-    call $crate::io::_print(format_arguments::new_v1(["", " is negative"], [format_argument::new_display(n)]))
+    call format_arguments::new_v1(ref \res2, ["", " is negative"], [format_argument::new_display(n)])
+    call $crate::io::_print(\res2)
 }
 
 fn \block3(n, \bres3, \break) {
-    call $crate::io::_print(format_arguments::new_v1(["", " is positive"], [format_argument::new_display(n)]))
+    call format_arguments::new_v1(ref \res4, ["", " is positive"], [format_argument::new_display(n)])
+    call $crate::io::_print(\res4)
 }
 
 fn \block4(n, \bres4, \break) {
-    call $crate::io::_print(format_arguments::new_v1(["", " is zero"], [format_argument::new_display(n)]))
+    call format_arguments::new_v1(ref \res5, ["", " is zero"], [format_argument::new_display(n)])
+    call $crate::io::_print(\res5)
 }
 
-fn \if2(n, \ifcond2, \res2, \bres1, \break, \bres3, \bres4) {
+fn \if2(n, \ifcond2, \res3, \bres1, \break, \bres3, \bres4) {
     \ifcond2 = n > 0
     if false == \ifcond2 return
     call \block3(ref n, ref \bres3, ref \break)
@@ -26,14 +29,14 @@ fn \if2(n, \ifcond2, \res2, \bres1, \break, \bres3, \bres4) {
     \break = NO_BREAK
 }
 
-fn \else2(n, \ifcond2, \res2, \bres1, \break, \bres3, \bres4) {
+fn \else2(n, \ifcond2, \res3, \bres1, \break, \bres3, \bres4) {
     if true == \ifcond2 return
     call \block4(ref n, ref \bres4, ref \break)
     if \break != NO_BREAK return
     \break = NO_BREAK
 }
 
-fn \if1(n, \ifcond1, \res1, \bres1, \break, \bres2, \ifcond2, \res2, \bres3, \bres4) {
+fn \if1(n, \ifcond1, \res1, \bres1, \break, \bres2, \ifcond2, \res3, \bres3, \bres4) {
     \ifcond1 = n < 0
     if false == \ifcond1 return
     call \block2(ref n, ref \bres2, ref \break)
@@ -41,19 +44,19 @@ fn \if1(n, \ifcond1, \res1, \bres1, \break, \bres2, \ifcond2, \res2, \bres3, \br
     \break = NO_BREAK
 }
 
-fn \else1(n, \ifcond1, \res1, \bres1, \break, \bres2, \ifcond2, \res2, \bres3, \bres4) {
+fn \else1(n, \ifcond1, \res1, \bres1, \break, \bres2, \ifcond2, \res3, \bres3, \bres4) {
     if true == \ifcond1 return
-    call \if2(ref n, ref \ifcond2, ref \res2, ref \bres1, ref \break, ref \bres3, ref \bres4)
-    call \else2(ref n, ref \ifcond2, ref \res2, ref \bres1, ref \break, ref \bres3, ref \bres4)
+    call \if2(ref n, ref \ifcond2, ref \res3, ref \bres1, ref \break, ref \bres3, ref \bres4)
+    call \else2(ref n, ref \ifcond2, ref \res3, ref \bres1, ref \break, ref \bres3, ref \bres4)
     if \break != NO_BREAK return
-    \bres1 = \res2
+    \bres1 = \res3
     \break = 'l1
     if true return
 }
 
-fn \block1(n, \bres1, \break, \ifcond1, \res1, \bres2, \ifcond2, \res2, \bres3, \bres4) {
-    call \if1(ref n, ref \ifcond1, ref \res1, ref \bres1, ref \break, ref \bres2, ref \ifcond2, ref \res2, ref \bres3, ref \bres4)
-    call \else1(ref n, ref \ifcond1, ref \res1, ref \bres1, ref \break, ref \bres2, ref \ifcond2, ref \res2, ref \bres3, ref \bres4)
+fn \block1(n, \bres1, \break, \ifcond1, \res1, \bres2, \ifcond2, \res3, \bres3, \bres4) {
+    call \if1(ref n, ref \ifcond1, ref \res1, ref \bres1, ref \break, ref \bres2, ref \ifcond2, ref \res3, ref \bres3, ref \bres4)
+    call \else1(ref n, ref \ifcond1, ref \res1, ref \bres1, ref \break, ref \bres2, ref \ifcond2, ref \res3, ref \bres3, ref \bres4)
     if \break != NO_BREAK return
     \bres1 = \res1
 }
