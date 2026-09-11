@@ -1,0 +1,20 @@
+fn bar(\result: i32) {
+    \break = NO_BREAK
+    \result = 1
+    \break = BREAK_RETURN
+    if true return
+}
+
+fn foo(\result: i32, value: i32) {
+    \break = NO_BREAK
+    \result = value * 2
+    \break = BREAK_RETURN
+    if true return
+}
+
+fn main() {
+    \break = NO_BREAK
+    call bar(ref \res1)
+    call foo(ref \resdoubled, \res1)
+    doubled = \resdoubled
+}

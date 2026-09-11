@@ -1,0 +1,56 @@
+type T = i32
+
+fn test_let_binding() {
+    \break = NO_BREAK
+    e: T = 1
+    x: T = e
+}
+
+fn test_mut_let_binding() {
+    \break = NO_BREAK
+    e: T = 1
+    x T = e
+    x = 2
+}
+
+fn test_assignment() {
+    \break = NO_BREAK
+    x T = 1
+    e: T = 2
+    x = e
+}
+
+fn test_shared_reference() {
+    \break = NO_BREAK
+    e: T = 1
+    y: T = e
+}
+
+fn test_mutable_reference() {
+    \break = NO_BREAK
+    e T = 1
+    z: AccFn(T) -> T = accfn|e| e
+    z(e) = 2
+}
+
+fn test_repeated_mutable_reference_assignment() {
+    \break = NO_BREAK
+    e1 T = 1
+    e2 T = 2
+    e3 T = 3
+    z: AccFn(T) -> T
+    z = accfn|e| e1
+    z = accfn|e| e2
+    z = accfn|e| e3
+    z(e) = 4
+}
+
+fn main() {
+    \break = NO_BREAK
+    call test_let_binding()
+    call test_mut_let_binding()
+    call test_assignment()
+    call test_shared_reference()
+    call test_mutable_reference()
+    call test_repeated_mutable_reference_assignment()
+}

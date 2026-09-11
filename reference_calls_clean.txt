@@ -1,0 +1,72 @@
+type T = i32
+
+fn test_nested_assignments() {
+    \break = NO_BREAK
+    e1 T = 1
+    e2 T = 2
+    e3: T = 3
+    e4 T = 4
+    \w2 = accfn|e1| e1
+    \w1 = accfn|\w2| \w2
+    w = accfn|\w1| \w1
+    (\w1) = accfn|e1| e2
+    w(\w1)(e1) = e3
+    \e2 = accfn|e4| e4
+    \e1 = accfn|\e2| \e2
+    e = accfn|\e1| \e1
+    \w4 = accfn|e1| e(\e1)(e4)
+    w = accfn|\w1| \w4
+}
+
+fn take_value(x: T) {
+    \break = NO_BREAK
+    _ = x
+}
+
+fn take_shared(y: T) {
+    \break = NO_BREAK
+    _ = y
+}
+
+fn take_mut(z: T) {
+    \break = NO_BREAK
+    z = z + 1
+}
+
+fn take_nested(w: T) {
+    \break = NO_BREAK
+    w(\w1)(e1) = w(\w1)(e1) + 1
+}
+
+fn test_call_arguments() {
+    \break = NO_BREAK
+    x: T = 1
+    call take_value(x)
+    call take_shared(x)
+    mutable_x T = 2
+    call take_mut(ref mutable_x)
+    call take_nested(ref mutable_x)
+    y: T = x
+    call take_shared(y)
+    z_value T = 3
+    z: AccFn(T) -> T = accfn|z_value| z_value
+    call take_mut(ref z)
+    call take_value(z(z_value))
+    w_value T = 4
+    \w2 = accfn|w_value| w_value
+    \w1 = accfn|\w2| \w2
+    w = accfn|\w1| \w1
+    call take_nested(w(\w1)(ref \w2))
+    w_value_for_deref T = 5
+    \w_for_deref2 = accfn|w_value_for_deref| w_value_for_deref
+    \w_for_deref1 = accfn|\w_for_deref2| \w_for_deref2
+    w_for_deref = accfn|\w_for_deref1| \w_for_deref1
+    call take_mut(w_for_deref(\w_for_deref1)(ref w_value_for_deref))
+    call take_value(w_for_deref(\w_for_deref1)(w_value_for_deref))
+}
+
+fn main() {
+    \break = NO_BREAK
+    call test_nested_assignments()
+    call test_call_arguments()
+}

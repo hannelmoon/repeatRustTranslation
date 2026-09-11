@@ -59,8 +59,8 @@
     - support simple bindings first
     - preserve the condition of an if let expression
     - handle tuple and wildcard patterns later
-- Todo: separate preprocessing concerns from HIR translation
-- Todo: make the tr1 and tr2 recursion uniform everywhere
+- Done: separate preprocessing concerns from HIR translation
+- Done: make the tr1 and tr2 recursion uniform everywhere
 - Todo: combine the workflow into one pipeline command
 - Todo: add preprocessing validation before HIR generation
     - check that no unsupported match remains
@@ -73,8 +73,8 @@
 - Todo: support more expression forms
 
 Example
-- simple two functions calling - foo(bar())
-- small references - have one example for each examples from the phd thesis listing 4.3 ..
+- Done: simple two functions calling - foo(bar())
+- Done: small references - have one example for each examples from the phd thesis listing 4.3 ..
 - test cases after examples
 
 - Q: How to translate the let construct that emerges from preprocessing a match contstruct (translation_test_clean line 246, 275, etc.)
