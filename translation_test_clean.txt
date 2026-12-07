@@ -14,7 +14,7 @@ fn increment_nested(value: i32, amount: i32) {
 fn reference_playground(\result: i32) {
     \break = NO_BREAK
     z: AccFn() -> i32 = accfn|| 2
-    call increment(ref \resz_result, ref z, 3)
+    call increment(ref \resz_result, z(), 3)
     z_result = accfn|z| \resz_result(z)
     z_result(z) = z_result(z) + 1
     z_value = z_result(z)

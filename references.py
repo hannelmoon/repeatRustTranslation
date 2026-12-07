@@ -86,6 +86,11 @@ class ReferenceTranslator:
                     declarations[name] = self.ty(self.reference_inner(ty))
 
         for name, value_type in declarations.items():
+            # Register the declarations before scanning assignments.  The
+            # assignment predicate uses this table to recognize writes to a
+            # stored reference; delaying registration makes the first
+            # function that declares a reference miss all of its captures.
+            self.accumulators[name] = (value_type, set())
             captures: set[str] = set()
             for statement in statements:
                 kind = statement.get("kind", {})
@@ -96,6 +101,7 @@ class ReferenceTranslator:
             self.accumulators[name] = (value_type, captures)
 
         for name, base in nested_declarations.items():
+            self.nested_accumulators[name] = {"base": base, "captures": set(), "count": 0}
             captures: set[str] = set()
             count = 0
             for statement in statements:
@@ -149,8 +155,6 @@ class ReferenceTranslator:
         if t == "Path":
             name = self.path(kind["path"])
             if name in self.accumulators:
-                if expected_type is not None and self.is_mutable_reference(expected_type):
-                    return f"ref {name}"
                 captures = sorted(self.accumulators[name][1])
                 return f"{name}({', '.join(f'ref {v}' for v in captures)})"
             if name in self.nested_accumulators:

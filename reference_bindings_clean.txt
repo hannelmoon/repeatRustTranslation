@@ -9,13 +9,13 @@ fn test_let_binding() {
 fn test_mut_let_binding() {
     \break = NO_BREAK
     e: T = 1
-    x T = e
+    x: T = e
     x = 2
 }
 
 fn test_assignment() {
     \break = NO_BREAK
-    x T = 1
+    x: T = 1
     e: T = 2
     x = e
 }
@@ -28,21 +28,21 @@ fn test_shared_reference() {
 
 fn test_mutable_reference() {
     \break = NO_BREAK
-    e T = 1
+    e: T = 1
     z: AccFn(T) -> T = accfn|e| e
     z(e) = 2
 }
 
 fn test_repeated_mutable_reference_assignment() {
     \break = NO_BREAK
-    e1 T = 1
-    e2 T = 2
-    e3 T = 3
-    z: AccFn(T) -> T
-    z = accfn|e| e1
-    z = accfn|e| e2
-    z = accfn|e| e3
-    z(e) = 4
+    e1: T = 1
+    e2: T = 2
+    e3: T = 3
+    z: AccFn(T, T, T) -> T
+    z = accfn|e1, e2, e3| e1
+    z = accfn|e1, e2, e3| e2
+    z = accfn|e1, e2, e3| e3
+    z(e1, e2, e3) = 4
 }
 
 fn main() {

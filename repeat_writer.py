@@ -463,7 +463,7 @@ class RustWriter:
                     )
                 return f"{plain_name}: {self.ty(referenced_type)} = {self.expr(init['kind'].get('expr', init))};"
 
-            separator = " " if pattern.get("kind", {}).get("mode", {}).get("mut") else ": "
+            separator = ": "
             if explicit_type is None:
                 result = plain_name
             else:
@@ -586,6 +586,13 @@ class RustWriter:
         raise fail(t or "item", kind)
 
     def function_body(self, block: dict[str, Any], returns_value: bool) -> Translation:
+        # Accumulator declarations are scoped to the function body.  Without
+        # preparing them here, a previous function can leave stale capture
+        # information in the shared translation context.
+        saved_accumulators = self.accumulators.copy()
+        saved_nested = self.nested_accumulators.copy()
+        saved_nested_seen = self.nested_seen.copy()
+        self.prepare_accumulators(block.get("stmts", []))
         lines = ["{", self.indent + "\\break = NO_BREAK"]
         translated_body = Translation()
         self.control_stack.append({"label": None, "result": None})
@@ -612,6 +619,9 @@ class RustWriter:
             lines.extend(self.indent + line for line in rendered.statements)
         self.control_stack.pop()
         self.level = 0
+        self.accumulators = saved_accumulators
+        self.nested_accumulators = saved_nested
+        self.nested_seen = saved_nested_seen
         lines.append("}")
         return Translation(statements=["\n".join(lines)], declarations=translated_body.declarations)
 
